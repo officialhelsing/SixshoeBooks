@@ -1,6 +1,6 @@
-/* Steady moonlight. Only the tiny star in the open book catches the light. */
+/* Keep the meadow still and the floating dust close to the book. */
 @media (max-width:43rem), (pointer:coarse) and (max-height:32rem) and (max-width:64rem) {
- .night :is(.stars,.glints,.trail,.lanterns,.visit canvas,.choices .surprise),
+ .night :is(.stars,.glints,.trail,.lanterns,.choices .surprise),
  .night .meadow > :is(circle,path[transform],g[transform]),
  .night .visit::before {display:none}
  .night .meadow .candle {animation:none;opacity:.4}
@@ -19,6 +19,10 @@
  .night .visit span {border:0;text-decoration:none}
  .night .choices .visit svg {display:block;width:1.42em;height:1.42em;overflow:visible;filter:none}
  .night .visit .book-spark {transform-box:fill-box;transform-origin:center;fill:currentColor}
+ .night .invitation .choices {justify-content:flex-start;gap:clamp(1rem,5.6vw,1.5rem)}
+ @media (prefers-reduced-motion:reduce) {
+   .night .visit canvas {display:none}
+ }
  @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
    .night .visit .book-spark {animation:book-glint 7s ease-in-out -5.6s infinite}
    @keyframes book-glint {
@@ -27,10 +31,9 @@
    }
  }
 }
-/* Keep both actions within the same margins as the shelf. */
 .mobile-series {display:none}
 @media (min-width:43.01rem) and (max-width:56rem) and (pointer:coarse) and (max-height:32rem) {
- .night .choices {width:44vw;flex-flow:row nowrap;justify-content:space-between;align-items:center;gap:1rem}
+ .night .choices {width:44vw;flex-flow:row nowrap;align-items:center}
  .night .choices .visit {margin:0}
  .night .choices .long-label {display:none}
 }
@@ -41,7 +44,7 @@
  .invitation {text-align:left;width:100%;margin:0}
  #motto {font-size:clamp(2.2rem,11.6vw,3.9rem);line-height:1.075;letter-spacing:-.045em}
  #motto i {letter-spacing:-.045em}
- .invitation .choices {flex-flow:row nowrap;justify-content:space-between;gap:.7rem;margin-top:1.75rem}
+ .invitation .choices {flex-flow:row nowrap;margin-top:1.75rem}
  .choices .pick,.choices .visit {min-height:44px;font-size:clamp(.86rem,3.8vw,1rem);white-space:nowrap;gap:.46rem}
  .choices .pick {padding:.72rem 1.32rem}
  .choices .visit {font-weight:500}

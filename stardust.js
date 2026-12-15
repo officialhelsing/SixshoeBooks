@@ -5,7 +5,8 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const root=document.documentElement;
   const link=document.querySelector('.visit');
-  const quietLink=link && matchMedia('(max-width:43rem), (pointer:coarse) and (max-height:32rem) and (max-width:64rem)');
+  const compact=matchMedia((link?'(max-width:43rem)':'(max-width:46rem)')+
+    ', (pointer:coarse) and (max-height:32rem) and (max-width:64rem)');
   const painting=document.querySelector('.painting');
   const title=document.querySelector('.leaf h1');
   const honey='#ffc063', ivory='#fff6d0', frost='#b4e1ff';
@@ -63,26 +64,46 @@
     const item={host,behind,visible:false,ready:false,renders:[render]};
     item.fit=()=>{
       const w=host.offsetWidth,h=host.offsetHeight;
-      item.ready=w>0&&h>0&&!(host===link&&quietLink.matches);
+      item.ready=w>0&&h>0&&!(host===title&&compact.matches);
       if(!item.ready)return;
       const [px,py]=padding(w,h);
       const width=Math.ceil(w+px*2),height=Math.ceil(h+py*2);
       const dpr=Math.min(2,window.devicePixelRatio||1,1500/Math.max(width,height));
       Object.assign(canvas.style,{width:width+'px',height:height+'px',top:-py+'px',left:-px+'px'});
       canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-      ctx.setTransform(dpr,0,0,dpr,px,py);
+      // Canvas offsets use backing pixels, just like the scaled artwork.
+      ctx.setTransform(dpr,0,0,dpr,px*dpr,py*dpr);
       ctx.globalCompositeOperation='lighter';
       const paints=item.renders.map(setup=>setup(w,h));
       item.draw=t=>{
         ctx.clearRect(-px-1,-py-1,width+2,height+2);
-        if(!link||root.dataset.sky!=='day')for(const paint of paints)paint(ctx,t);
+        if(!link||compact.matches||root.dataset.sky!=='day')for(const paint of paints)paint(ctx,t);
       };
     };
     layers.push(item);
   }
   if(link){
     const field=specks(273);
-    layer(link,false,()=>[25,24],(w,h)=>(ctx,t)=>{
+    // On phones, let a few grains rise from the open pages, clear of the type.
+    function bookDust(w,h){
+      const motes=field.slice(0,32);
+      const spine=link.querySelector('svg').getBoundingClientRect().width/2;
+      return (ctx,t)=>{
+        const day=root.dataset.sky==='day';
+        for(const p of motes){
+          const progress=(p.a/tau+t*(.077+p.rate*.036))%1;
+          const fade=sin(Math.PI*progress);
+          const x=spine+progress**1.55*w*.65+p.depth*9;
+          const y=h/2+(p.rate<.31?1:-1)*(spine+2+fade*(4+p.offset*2)+1.5*sin(t*.78+p.phase));
+          if(day){
+            ctx.fillStyle='#ad6519';
+            ctx.globalAlpha=fade*(.24+.21*sin(t+p.phase));
+            ctx.fillRect(x,y,1+p.size*.65,1+p.size*.65);
+          }else glint(ctx,p,x,y,t*.72,.83,fade*.88);
+        }
+      };
+    }
+    layer(link,false,()=>compact.matches?[6,3]:[25,24],(w,h)=>compact.matches?bookDust(w,h):(ctx,t)=>{
       // A narrow wake of tiny sparks escapes the open book.
       for(const p of field){
         const a=p.a+t*(.082+.06*p.rate);
@@ -102,6 +123,8 @@
     const padding=(w,h)=>[Math.ceil(w*.20),Math.ceil(h*.19)];
     layer(painting,true,padding,(w,h)=>{
       const v=cover.offsetWidth,u=Math.min(1,v/345+.19);
+      const ring=compact.matches?halo.slice(0,320):halo;
+      const drift=compact.matches?floating.slice(0,36):floating;
       const radius=Math.min(v*.835,w*.524);
       // Fine graduations leave sight of the dust between the two circles.
       const dial=document.createElement('canvas');
@@ -127,20 +150,20 @@
       return (ctx,t)=>{
         const turn=t*.021-.13;
         ctx.save();ctx.translate(w*.5,h*.51);ctx.rotate(turn);
-        ctx.globalAlpha=.98;ctx.drawImage(dial,-mid/2,-mid/2,mid,mid);
+        ctx.globalAlpha=compact.matches?.63:.98;ctx.drawImage(dial,-mid/2,-mid/2,mid,mid);
         for(let i=0;i<8;i++){
           const a=tau*i/8;
-          star(ctx,cos(a)*radius*1.026,sin(a)*radius*1.026,u*(i%2?6:9),i%3?honey:frost,.61+.26*sin(t*.84+i));
+          star(ctx,cos(a)*radius*1.026,sin(a)*radius*1.026,u*(i%2?6:9)*(compact.matches?.69:1),i%3?honey:frost,.61+.26*sin(t*.84+i));
         }
         ctx.restore();
-        for(const p of halo){
+        for(const p of ring){
           const a=p.a+t*(.02+p.rate*.053);
           const height=p.offset*(.025+p.rate*.094)+.026*sin(t*.61+a*5);
           const r=radius*(.966+height);
           const x=w*.5+cos(a)*r,y=h*.51+sin(a)*r;
           glint(ctx,p,x,y,t,u,.33+.69*pow(.5+.5*sin(a*5-t*.64),2));
         }
-        for(const p of floating){
+        for(const p of drift){
           const a=p.a+t*.029;
           const x=w*(.5+.51*cos(a)) + p.offset*radius*.22;
           const y=h*(.5+.46*sin(a)) + p.depth*radius*.18;
@@ -152,10 +175,11 @@
     for(const rear of [true,false]){
       layer(painting,rear,padding,(w,h)=>{
         const v=cover.offsetWidth,u=Math.min(1,v/345+.2);
+        const band=compact.matches?belt.slice(0,440):belt;
         const rx=Math.min(w*.568,v*.89),ry=v*.385;
         return (ctx,t)=>{
           const angle=-.43+.055*sin(.28*t),s=sin(angle),c=cos(angle);
-          for(const p of belt){
+          for(const p of band){
             const a=p.a+t*(.069+p.rate*.064);
             const near=sin(a),left=cos(a);
             if((near<0)!==rear)continue;
@@ -164,7 +188,7 @@
             const across=near*ry+spread*p.offset+v*(.021*sin(4*a-t*.68)+.017*sin(6*a+t*.45));
             const x=w*.5+c*along-s*across,y=h*.51+s*along+c*across;
             const edge=Math.min(1,Math.abs(x-w*.5)/(.52*v));
-            const strength=rear?1.04:(.18+.96*edge**2);
+            const strength=compact.matches?(rear?.79:.035+.71*edge**2):(rear?1.04:.18+.96*edge**2);
             glint(ctx,p,x,y,t,u,strength*(.59+pow(.5+.5*cos(a*3+t*.36),2)*.92));
           }
         };
@@ -189,7 +213,7 @@
   }
   let frame=0,clock=0,last=0;
   const meadow=link?.closest('.night');
-  const playing=()=>!document.hidden&&!motion.matches&&(!link||root.dataset.sky!=='day'&&!meadow.classList.contains('rest'))&&layers.some(x=>x.visible&&x.ready);
+  const playing=()=>!document.hidden&&!motion.matches&&(!link||(compact.matches||root.dataset.sky!=='day')&&!meadow.classList.contains('rest'))&&layers.some(x=>x.visible&&x.ready);
   function tick(now){
     const delta=now-last;
     if(delta>=1000/36){
@@ -215,6 +239,6 @@
   if(link)new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-sky']});
   if(meadow)new MutationObserver(sync).observe(meadow,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',sync);
-  quietLink?.addEventListener('change',()=>{for(const x of layers)if(x.host===link)x.fit();sync()});
+  compact.addEventListener('change',()=>{for(const x of layers)x.fit();sync()});
   motion.addEventListener('change',sync);
 })();

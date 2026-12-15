@@ -60,7 +60,6 @@
 canvas.dust {position:absolute;display:block;pointer-events:none;user-select:none;z-index:2}
 canvas.behind {z-index:0}
 @media(max-width:46rem){
- .leaf h1 {margin-inline:auto}
  .grimoire {background:radial-gradient(ellipse 96% 47% at 50% 30%,#192b41,transparent),linear-gradient(155deg,#09182c,#060d20 69%,#0d1e31)}
 }
 @media(max-width:43rem) {
@@ -87,6 +86,18 @@ canvas.behind {z-index:0}
  @keyframes varnish {0%,18% {background-position:94% 50%} 62%,100% {background-position:4% 50%}}
  @keyframes drift {0% {opacity:.17;transform:translate(-6px,6px)} 58% {opacity:1} 100% {opacity:.33;transform:translate(9px,-8px)}}
  @keyframes fireside {from {opacity:.54}to {opacity:.95}}
+}
+@media (max-width:46rem), (pointer:coarse) and (max-height:32rem) and (max-width:64rem) {
+ .grimoire .firmament {opacity:.42}
+ .grimoire .constellation {opacity:.28}
+ .grimoire .volume::after {opacity:.5}
+ .leaf h1 canvas {display:none}
+ @supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  .grimoire .leaf h1 i {
+   background-image:linear-gradient(108deg,#ffda89 35%,#ffe4a0 44%,#fff5cd 50%,#ffe4a0 56%,#ffda89 65%);
+   background-size:340% 100%;animation-duration:10s;text-shadow:none
+  }
+ }
 }
 @media(forced-colors:active) {
  canvas.dust {display:none}

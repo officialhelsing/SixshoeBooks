@@ -82,14 +82,14 @@
 @media(max-width:46rem) {
  .grimoire {--head:4.5rem;--face:clamp(10.25rem,min(53vw,28svh),16rem)}
  .grimoire nav a {font-size:.9rem;gap:.33rem}
- .edition {grid-template-columns:1fr;min-height:0;width:min(91%,29rem);padding:1.05rem 0 2.6rem;gap:3rem}
- .leaf {text-align:center}
- .leaf h1 {font-size:clamp(2.25rem,9.55vw,3rem);line-height:1}
+ .edition {grid-template-columns:1fr;min-height:0;width:min(90%,29rem);padding:1.05rem 0 2.6rem;gap:3rem}
+ .leaf {text-align:left}
+ .leaf h1 {font-size:clamp(2rem,10.35vw,3.15rem);line-height:1.06;letter-spacing:-.049em}
  .leaf h1 br {display:none}
- .leaf h1 i::before {content:" "}
+ .leaf h1 i::before {content:"\2004"}
  .leaf .author {font-size:1.22rem;margin-top:.48rem}
  .leaf blockquote {font-size:1.22rem;margin:1.2rem 0}
- .opening {justify-content:center;gap:1rem}
+ .opening {justify-content:flex-start;gap:clamp(1rem,5.6vw,1.5rem)}
  .edition-note {margin-top:1rem;font-size:.85rem}
  .jump {min-height:44px;text-align:left}
  .painting::before {width:110%}
