@@ -1,0 +1,94 @@
+/* Night settles over the meadow. All colours for daylight stay on the shelf. */
+:root:not([data-sky=day]) body:not(.grimoire) {
+ --paper:#081328; --sky:#050b1d; --sky2:#12233d; --sky3:#354459;
+ --hill-far:#1d3348; --hill-back:#162c3e; --hill:#11283a; --front:#0d1e32; --bank:#081328;
+ --house:#081424; --window:#ffe896; --trail:#ffc980; --honey:#ffcf78; --cream:#fff2d8;
+ --card:#122339; --cover-base:#15263c;
+}
+:root:not([data-sky=day]) .night {
+ background:
+  radial-gradient(ellipse 37% 34% at 82% 94%,#e7764338,transparent),
+  radial-gradient(ellipse 65% 44% at 16% 98%,#f589474a,transparent),
+  linear-gradient(178deg,var(--sky) 3%,#0c182f 42%,var(--sky2) 62%,var(--sky3) 93%);
+}
+.night .flight::before {
+ content:"";position:absolute;inset:-35% -10% -36% -18%;pointer-events:none;z-index:-1;
+ background:radial-gradient(closest-side,#ffd36e6b 5%,#ffbf5254 35%,#ff9f3d2b 49%,#ff986415 61%,#ff8e5405 83%,transparent);
+}
+:root:not([data-sky=day]) #moon stop:first-child {stop-color:#fff9d4}
+:root:not([data-sky=day]) #moon stop:last-child {stop-color:#ffc55a}
+:root:not([data-sky=day]) .moonface {filter:drop-shadow(0 0 9px #ffdb729c) drop-shadow(0 0 30px #ffac484a)}
+:root:not([data-sky=day]) .bumble > ellipse {fill:url(#velvet)}
+:root:not([data-sky=day]) .glints {filter:drop-shadow(0 0 5px #ffc758cc)}
+:root:not([data-sky=day]) .trail {opacity:.68}
+:root:not([data-sky=day]) .invitation .pick {
+ background:linear-gradient(#ffe2a0,#ffce78); box-shadow:inset 0 1px #fff6ca,0 0 22px #ffb24919,0 5px 20px #02091f33;
+}
+:root:not([data-sky=day]) .invitation .pick:hover {background:#ffeab0}
+:root:not([data-sky=day]) .invitation h1 i {text-shadow:0 2px 30px #ffc3611c}
+:root:not([data-sky=day]) .meadow [fill="#ffefc6"] {fill:#ffdfac}
+:root:not([data-sky=day]) .meadow [fill="#307378"],:root:not([data-sky=day]) .meadow [fill="#317e7d"] {fill:#24585d}
+[data-sky=day] :is(.lanterns,.candle) {display:none}
+[data-sky=day] .night .flight::before {display:none}
+.visit {position:relative;isolation:isolate;white-space:nowrap}
+.visit svg {flex:none}
+:root:not([data-sky=day]) .visit {color:#ffdfa0;text-shadow:0 0 13px #ffb33e6b}
+:root:not([data-sky=day]) .visit svg {filter:drop-shadow(0 0 3px #ffb02e99)}
+:root:not([data-sky=day]) .visit::before {
+ content:"";position:absolute;inset:-27% -20%;z-index:-1;pointer-events:none;
+ background:radial-gradient(closest-side,#cf853120,transparent);
+}
+.grimoire {
+ background:
+  radial-gradient(ellipse at 25% 53%,#39445870,transparent 47%),
+  radial-gradient(ellipse at 70% 85%,#663e2821,transparent 56%),
+  linear-gradient(147deg,#08172a,#050e20 54%,#0c1a29 98%);
+}
+.painting::before {background:radial-gradient(closest-side,#ffcc6c2b 9%,#f6ad541b 52%,#ef9c4410 67%,transparent 96%)}
+.grimoire .constellation {opacity:.55}
+.volume {z-index:1}
+.volume i {left:31%;top:37.3%}
+.volume::after {background:linear-gradient(116deg,transparent 27%,#ffe9bd0c 43%,#fff7cf26 46%,#ffda850b 52%,transparent 62%);background-size:340% 100%;background-position:92% 0}
+.leaf h1 {position:relative;width:max-content;max-width:100%}
+.leaf {z-index:1}
+.book-name {font:italic 1.15rem/1.25 var(--serif);text-align:left;color:#b8d6df;margin-top:.52rem}
+#contents .book-name + ol {margin-top:.72rem}
+.jump small {color:var(--gold);font:italic .8em/1 var(--serif);min-width:1.17em;text-align:right;font-variant-numeric:tabular-nums}
+.jump small + span {text-align:left}
+.leaf h1 i {text-shadow:0 0 24px #ffc76b1c}
+.grimoire .pick {box-shadow:0 0 28px #ffc45312}
+canvas.dust {position:absolute;display:block;pointer-events:none;user-select:none;z-index:2}
+canvas.behind {z-index:0}
+@media(max-width:46rem){
+ .leaf h1 {margin-inline:auto}
+ .grimoire {background:radial-gradient(ellipse 96% 47% at 50% 30%,#192b41,transparent),linear-gradient(155deg,#09182c,#060d20 69%,#0d1e31)}
+}
+@media(max-width:43rem) {
+ .choices {gap:.69rem}
+ .hero .flight {margin-top:-.03rem}
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+ :root:not([data-sky=day]) .visit span,.grimoire .leaf h1 i {
+  background-image:linear-gradient(108deg,#ffd27d 24%,#ffe1a1 39%,#fff8ce 46%,#fffee9 49%,#fff8d6 52%,#ffc05e 59%,#ffda8a 73%);
+  background-size:285% 100%;background-position:96% 50%;background-repeat:no-repeat;
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+ }
+ .leaf h1 i {padding-inline:.075em .18em;margin-inline:-.075em -.18em}
+}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-sky=day]) .night:not(.rest) .visit span,.grimoire .leaf h1 i {animation:goldleaf 7.9s ease-in-out infinite}
+ .volume::after {animation:varnish 12s ease-in-out infinite}
+ .lanterns circle {animation:drift var(--time) var(--offset) ease-in-out infinite alternate}
+ .candle {animation:fireside 5.2s ease-in-out infinite alternate}
+ .meadow g:nth-child(3n) .candle {animation-delay:-3s}
+ .meadow g:nth-child(even) .candle {animation-duration:3.85s}
+ .night.rest :is(.lanterns circle,.candle) {animation-play-state:paused}
+ @keyframes goldleaf {0% {background-position:100% 50%} 68%,100% {background-position:0 50%}}
+ @keyframes varnish {0%,18% {background-position:94% 50%} 62%,100% {background-position:4% 50%}}
+ @keyframes drift {0% {opacity:.17;transform:translate(-6px,6px)} 58% {opacity:1} 100% {opacity:.33;transform:translate(9px,-8px)}}
+ @keyframes fireside {from {opacity:.54}to {opacity:.95}}
+}
+@media(forced-colors:active) {
+ canvas.dust {display:none}
+ .leaf h1 i,.visit span {background:none!important;color:CanvasText!important}
+}

@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="shelf.css">
 <link rel="stylesheet" href="reader.css">
 <script defer src="shelf.js"></script>
+<link rel="stylesheet" href="lantern.css">
+<script defer src="stardust.js"></script>
 </head>
 <body>
 <main>
@@ -30,7 +32,7 @@
   <div class="hero wrap">
     <div class="invitation">
       <h1 id="motto">Six shoes.<br><i>One more story.</i></h1>
-      <div class="choices"><button id="choose" class="pick"><svg class="icon surprise" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8.7 4Q9.6 13 17 13Q9.8 13.7 8.7 22Q7.7 13.7 1 13Q7.8 12 8.7 4ZM17 0Q17.8 5 22 6Q17.7 6.7 17 12Q16.4 6.7 12 6Q16.5 5 17 0ZM19 14Q19.8 17.6 23 18Q19.8 18.3 19 22Q18.6 18.3 15 18Q18.5 17.6 19 14Z"/></svg> Pick a story for me</button><a class="visit" href="grimoire/"><svg width="24" height="25" fill="none" viewBox="0 0 28 28" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 6Q9 6 14 10Q19 6 26 6V22Q19 21 14 25Q9 21 2 22ZM14 10V25"/><path fill="currentColor" stroke="none" d="M14 0Q14 4 18 4Q14 4 14 9Q14 4 10 4Q14 4 14 0Z"/></svg>The Starry Grimoire</a></div>
+      <div class="choices"><button id="choose" class="pick"><svg class="icon surprise" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8.7 4Q9.6 13 17 13Q9.8 13.7 8.7 22Q7.7 13.7 1 13Q7.8 12 8.7 4ZM17 0Q17.8 5 22 6Q17.7 6.7 17 12Q16.4 6.7 12 6Q16.5 5 17 0ZM19 14Q19.8 17.6 23 18Q19.8 18.3 19 22Q18.6 18.3 15 18Q18.5 17.6 19 14Z"/></svg> Pick a story for me</button><a class="visit" href="grimoire/"><svg width="24" height="25" fill="none" viewBox="0 0 28 28" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 6Q9 6 14 10Q19 6 26 6V22Q19 21 14 25Q9 21 2 22ZM14 10V25"/><path fill="currentColor" stroke="none" d="M14 0Q14 4 18 4Q14 4 14 9Q14 4 10 4Q14 4 14 0Z"/></svg><span>The Starry Grimoire</span></a></div>
     </div>
     <div class="flight" aria-hidden="true">
   <svg viewBox="0 0 620 415" fill="none">
@@ -39,12 +41,12 @@
       <linearGradient id="moon" x2="0" y2="1"><stop stop-color="#fff5c8"/><stop offset="1" stop-color="#ffda81"/></linearGradient>
     </defs>
     <circle cx="285" cy="197" r="211" fill="url(#halo)"/>
-    <circle cx="285" cy="197" r="142" fill="url(#moon)"/>
+    <circle class="moonface" cx="285" cy="197" r="142" fill="url(#moon)"/>
     <g fill="#ecac4c" opacity=".21"><circle cx="351" cy="127" r="14"/><circle cx="370" cy="152" r="7"/><circle cx="203" cy="262" r="18"/><circle cx="233" cy="286" r="7"/></g>
     <g class="glints" color="#ffdc85"><path transform="translate(104 157) scale(1.1)" d="M0 -11Q1 -1 7 0Q1 1 0 11Q-1 1 -7 0Q-1 -1 0 -11" fill="currentColor"/><path transform="translate(415 56) scale(1.1)" d="M0 -11Q1 -1 7 0Q1 1 0 11Q-1 1 -7 0Q-1 -1 0 -11" fill="currentColor"/><path transform="translate(450 90) scale(0.5)" d="M0 -11Q1 -1 7 0Q1 1 0 11Q-1 1 -7 0Q-1 -1 0 -11" fill="currentColor"/><path transform="translate(492 231) scale(1.12)" d="M0 -11Q1 -1 7 0Q1 1 0 11Q-1 1 -7 0Q-1 -1 0 -11" fill="currentColor"/><path transform="translate(364 348) scale(0.85)" d="M0 -11Q1 -1 7 0Q1 1 0 11Q-1 1 -7 0Q-1 -1 0 -11" fill="currentColor"/><path transform="translate(160 300) scale(0.65)" d="M0 -11Q1 -1 7 0Q1 1 0 11Q-1 1 -7 0Q-1 -1 0 -11" fill="currentColor"/><path transform="translate(174 73) scale(0.7)" d="M0 -11Q1 -1 7 0Q1 1 0 11Q-1 1 -7 0Q-1 -1 0 -11" fill="currentColor"/><path transform="translate(583 137) scale(0.72)" d="M0 -11Q1 -1 7 0Q1 1 0 11Q-1 1 -7 0Q-1 -1 0 -11" fill="currentColor"/><path transform="translate(61 237) scale(0.67)" d="M0 -11Q1 -1 7 0Q1 1 0 11Q-1 1 -7 0Q-1 -1 0 -11" fill="currentColor"/></g>
     <path class="trail" d="M353 210C447 241 520 216 550 163C581 105 505 101 496 159C485 239 647 218 711 116" stroke="var(--trail)" stroke-dasharray="3.4 9.4" stroke-width="2.8" stroke-linecap="round"/>
     <g transform="translate(268 199) rotate(-10) scale(-2.23 2.23)">
-    <g class="bumble">
+    <g class="bumble"><defs><linearGradient id="velvet" x2=".12" y2="1"><stop stop-color="#fff199"/><stop offset=".52" stop-color="#ffc457"/><stop offset="1" stop-color="#ff9b39"/></linearGradient></defs>
       <path d="m-53 -3 -14 4 14 4" fill="#182538"/>
       <g class="wing-a"><ellipse cx="-27" cy="-43" rx="18" ry="33" transform="rotate(-32 -27 -43)" fill="#ccf0d7"/><ellipse cx="-26" cy="-44" rx="10.8" ry="24" transform="rotate(-32 -26 -44)" fill="#76cdd3"/></g>
       <g class="wing-b"><ellipse cx="14" cy="-44" rx="18" ry="33" transform="rotate(28 14 -44)" fill="#daf3d9"/><ellipse cx="15" cy="-46" rx="10.6" ry="24" transform="rotate(28 15 -46)" fill="#83d7de"/></g>
@@ -62,40 +64,41 @@
 </div>
   </div>
   <svg class="meadow" aria-hidden="true" viewBox="0 0 1500 210" preserveAspectRatio="none">
+  <defs><radialGradient id="candle"><stop stop-color="#ffeda3" stop-opacity=".85"/><stop offset=".17" stop-color="#ffc050" stop-opacity=".56"/><stop offset=".46" stop-color="#ff8b36" stop-opacity=".22"/><stop offset="1" stop-color="#ff7640" stop-opacity="0"/></radialGradient><radialGradient id="wick"><stop stop-color="#fffde6"/><stop offset=".12" stop-color="#ffe9a7" stop-opacity=".9"/><stop offset=".32" stop-color="#ffcd67" stop-opacity=".28"/><stop offset="1" stop-color="#ff9f36" stop-opacity="0"/></radialGradient></defs>
   <path fill="var(--hill-far)" d="M0 46Q132 51 322 127T754 109Q915 59 1130 91Q1283 105 1500 10V218H0Z"/>
   <path fill="var(--hill-back)" d="M0 60Q258 118 330 155Q601 175 869 90Q1075 38 1270 105Q1358 63 1500 40V216H0Z"/>
   <g><g transform="translate(8 121) scale(1.22)"><path d="M-21 0V-24h-5L0 -41l26 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(49 125) scale(0.85)"><path d="M-15 0V-24h-5L0 -41l20 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(113 145) scale(1.3)"><path d="M-19 0V-24h-5L0 -41l24 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(580 147) scale(0.75)"><path d="M-19 0V-24h-5L0 -41l24 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(616 141) scale(0.89)"><path d="M-17 0V-24h-5L0 -41l22 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(651 135) scale(1.16)"><path d="M-17 0V-24h-5L0 -41l22 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(692 129) scale(0.7)"><path d="M-22 0V-24h-5L0 -41l27 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(815 122) scale(0.72)"><path d="M-22 0V-24h-5L0 -41l27 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(856 119) scale(0.9)"><path d="M-14 0V-24h-5L0 -41l19 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(878 124) scale(0.6)"><path d="M-19 0V-24h-5L0 -41l24 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(1282 109) scale(0.82)"><path d="M-21 0V-24h-5L0 -41l26 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(1325 103) scale(1.15)"><path d="M-15 0V-24h-5L0 -41l20 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(1368 91) scale(0.92)"><path d="M-14 0V-24h-5L0 -41l19 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(1401 82) scale(0.7)"><path d="M-18 0V-24h-5L0 -41l23 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(1450 84) scale(1.38)"><path d="M-16 0V-24h-5L0 -41l21 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g><g transform="translate(1500 78) scale(1.11)"><path d="M-22 0V-24h-5L0 -41l27 17h-5V0Z" fill="var(--house)"/><path d="M8 -29v-11h5v14" fill="var(--house)"/>
-  <path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
+  <g class="candle" fill="url(#candle)"><circle cx="-7.5" cy="-14" r="19"/><circle cx="7.5" cy="-14" r="19"/></g><path d="M-11 -19h7v10h-7zm15 0h7v10h-7z" fill="var(--window)"/>
   <path d="M-12 -14h24m-19.5 -6v12m15 -12v12" stroke="var(--house)" stroke-width="1"/></g></g>
   <path fill="var(--hill)" d="M0 108Q240 183 411 158Q803 98 985 113Q1270 132 1500 65V216H0Z"/>
   <path fill="var(--front)" d="M0 132C235 190 365 205 653 149S1052 192 1240 152Q1398 107 1500 102V218H0Z"/>
@@ -197,6 +200,7 @@
    <g transform="translate(0 -122) scale(0.58) rotate(29)">
     <ellipse cy="-8.8" rx="3.45" ry="7.7" transform="rotate(0)" fill="#ffefc6"/><ellipse cy="-8.8" rx="3.45" ry="7.7" transform="rotate(45)" fill="#ffefc6"/><ellipse cy="-8.8" rx="3.45" ry="7.7" transform="rotate(90)" fill="#ffefc6"/><ellipse cy="-8.8" rx="3.45" ry="7.7" transform="rotate(135)" fill="#ffefc6"/><ellipse cy="-8.8" rx="3.45" ry="7.7" transform="rotate(180)" fill="#ffefc6"/><ellipse cy="-8.8" rx="3.45" ry="7.7" transform="rotate(225)" fill="#ffefc6"/><ellipse cy="-8.8" rx="3.45" ry="7.7" transform="rotate(270)" fill="#ffefc6"/><ellipse cy="-8.8" rx="3.45" ry="7.7" transform="rotate(315)" fill="#ffefc6"/>
     <circle cx="0" cy="0" r="5.2" fill="#ffb94f"/></g></g>
+<g class="lanterns" fill="url(#wick)"><circle cx="72" cy="58" r="8" style="--time:6s;--offset:-0.0s"/><circle cx="184" cy="113" r="6" style="--time:7s;--offset:-2.1s"/><circle cx="247" cy="75" r="8" style="--time:8s;--offset:-4.3s"/><circle cx="322" cy="128" r="5" style="--time:9s;--offset:-6.4s"/><circle cx="403" cy="122" r="9" style="--time:10s;--offset:-8.5s"/><circle cx="476" cy="88" r="5" style="--time:6s;--offset:-10.7s"/><circle cx="558" cy="56" r="7" style="--time:7s;--offset:-12.8s"/><circle cx="645" cy="106" r="5" style="--time:8s;--offset:-14.9s"/><circle cx="732" cy="51" r="8" style="--time:9s;--offset:-17.1s"/><circle cx="757" cy="95" r="4" style="--time:10s;--offset:-19.2s"/><circle cx="842" cy="74" r="5" style="--time:6s;--offset:-21.3s"/><circle cx="961" cy="81" r="7" style="--time:7s;--offset:-23.5s"/><circle cx="1121" cy="59" r="9" style="--time:8s;--offset:-25.6s"/><circle cx="1173" cy="99" r="5" style="--time:9s;--offset:-27.8s"/><circle cx="1257" cy="51" r="6" style="--time:10s;--offset:-29.9s"/><circle cx="1388" cy="19" r="4" style="--time:6s;--offset:-32.0s"/><circle cx="1480" cy="98" r="6" style="--time:7s;--offset:-34.2s"/></g>
 </svg>
 </section>
 <section id="shelf" class="wrap" aria-labelledby="heading">
