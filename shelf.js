@@ -40,6 +40,27 @@
     });
     card.querySelector('.age span').textContent=position===book.count?'Read again':position>1?'Page '+position:'';
   }
+
+  // Both views use the shelf's existing choices and saved-book state.
+  const series=$('.series');
+  const mobileSeries=document.createElement('label');
+  mobileSeries.className='mobile-series';
+  const currentSeries=document.createElement('span');
+  currentSeries.setAttribute('aria-hidden','true');
+  const selector=document.createElement('select');
+  selector.setAttribute('aria-label','Filter books');
+  for(const button of series.querySelectorAll('button')){
+    selector.add(new Option(button.textContent,button.dataset.filter));
+  }
+  selector.add(new Option('Saved','saved'));
+  selector.value=selected;
+  currentSeries.textContent=selector.selectedOptions[0].text;
+  selector.onchange=()=>filter(selector.value);
+  mobileSeries.append(currentSeries,selector);
+  series.before(mobileSeries);
+  const phone=matchMedia('(max-width:43rem)');
+  phone.addEventListener('change',()=>filter(selected));
+  addEventListener('pageshow',()=>filter(selected));
   function filter(key){
     selected=key;
     let total=0;
@@ -47,7 +68,9 @@
       card.hidden=key==='saved'?!shelf[card.id]?.saved:key!=='all'&&card.dataset.series!==key;
       if (!card.hidden)total++;
     }
-    $('#heading').textContent=key==='saved'?'Saved books':'The bookshelf';
+    selector.value=key;
+    currentSeries.textContent=selector.selectedOptions[0].text;
+    $('#heading').textContent=key==='saved'&&!phone.matches?'Saved books':'The bookshelf';
     $('#saved').setAttribute('aria-pressed',key==='saved');
     $('.empty').hidden=total!==0;
     for (const button of document.querySelectorAll('.series button'))button.setAttribute('aria-pressed',button.dataset.filter===key);

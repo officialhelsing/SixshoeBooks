@@ -5,6 +5,7 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const root=document.documentElement;
   const link=document.querySelector('.visit');
+  const quietLink=link && matchMedia('(max-width:43rem), (pointer:coarse) and (max-height:32rem) and (max-width:64rem)');
   const painting=document.querySelector('.painting');
   const title=document.querySelector('.leaf h1');
   const honey='#ffc063', ivory='#fff6d0', frost='#b4e1ff';
@@ -62,7 +63,7 @@
     const item={host,behind,visible:false,ready:false,renders:[render]};
     item.fit=()=>{
       const w=host.offsetWidth,h=host.offsetHeight;
-      item.ready=w>0&&h>0;
+      item.ready=w>0&&h>0&&!(host===link&&quietLink.matches);
       if(!item.ready)return;
       const [px,py]=padding(w,h);
       const width=Math.ceil(w+px*2),height=Math.ceil(h+py*2);
@@ -214,5 +215,6 @@
   if(link)new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-sky']});
   if(meadow)new MutationObserver(sync).observe(meadow,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',sync);
+  quietLink?.addEventListener('change',()=>{for(const x of layers)if(x.host===link)x.fit();sync()});
   motion.addEventListener('change',sync);
 })();
